@@ -13,6 +13,13 @@ def list_tasks():
         for idx, task in enumerate(tasks, start=1):
             print(f'{idx}. {task}')
 
+def delete_task(index):
+    if 0 < index <= len(tasks):
+        removed = tasks.pop(index - 1)
+        print(f'Task "{removed}" deleted.')
+    else:
+        print("Invalid task number.")
+
 if __name__ == "__main__":
     add_task("Finish Assignment")
     list_tasks()
