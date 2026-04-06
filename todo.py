@@ -3,8 +3,11 @@
 tasks = []
 
 def add_task(task):
-    tasks.append(task)
-    print(f'Task "{task}" added.')
+    if not task.strip():
+        print("Error: Task cannot be empty.")
+        return
+    tasks.append(task.strip())
+    print(f'Task "{task.strip()}" added.')
 
 def list_tasks():
     if not tasks:
